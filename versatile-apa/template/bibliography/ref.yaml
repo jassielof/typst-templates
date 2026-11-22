@@ -1,4 +1,5 @@
-# yaml-language-server: $schema=https://www.schemastore.org/hayagriva.json
+# yaml-language-server: $schema=https://typst-community.github.io/json-schemas/docs/hayagriva.schema.json
+
 knuth1984texbook:
   type: book
   title: The TeXbook
