@@ -1,5 +1,4 @@
 #import "languages.typ": *
-#import "to-string.typ": *
 
 #let apa-figure-numbering(n) = {
   let header-counter = counter(heading).get().first()
