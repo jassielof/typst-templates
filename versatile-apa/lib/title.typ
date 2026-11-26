@@ -15,6 +15,7 @@
   let visible-authors = if authors == none and document.author.len() > 0 { document.author } else { authors }
   // Explicit title-page names fill in missing metadata without overriding it.
   set document(
+    // TODO: As much as I like the string conversion, is not natural for Typst, so it'll be a breaking change and authors will always need to be strings, not content anymore.
     author: normalize-authorship(visible-authors, affiliations).authors.map(author => to-string[#author.name]),
   ) if authors != none and document.author.len() == 0
   set document(
