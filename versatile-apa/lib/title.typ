@@ -13,8 +13,10 @@
   author-note: none,
 ) = context {
   let visible-authors = if authors == none and document.author.len() > 0 { document.author } else { authors }
-  let authorship = normalize-authorship(visible-authors, affiliations)
-  set document(author: authorship.authors.map(author => to-string[#author.name])) if authors != none
+  // Explicit title-page names fill in missing metadata without overriding it.
+  set document(
+    author: normalize-authorship(visible-authors, affiliations).authors.map(author => to-string[#author.name]),
+  ) if authors != none and document.author.len() == 0
   set document(
     title: title,
   ) if title != none
