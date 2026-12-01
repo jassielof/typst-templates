@@ -5,23 +5,22 @@
 // Accept simple names, author records, or a dictionary whose values are author records.
 #let normalize-authors(authors) = {
   if authors == none { return () }
-  let entries = if is-name(authors) {
+  let entries = if type(authors) == str {
     (authors,)
   } else if type(authors) == array {
     authors
   } else if type(authors) == dictionary {
     if "name" in authors { (authors,) } else { authors.values() }
   } else {
-    panic("authors: use a name, an array of names or author records, or a dictionary of author records")
+    panic("authors: use a string, an array of strings or author records, or a dictionary of author records")
   }
   assert(entries.len() > 0, message: "authors: provide at least one author, or omit authors to use document metadata")
   entries.map(entry => {
-    let author = if is-name(entry) { (name: entry) } else { entry }
+    let author = if type(entry) in (str, content) { (name: entry) } else { entry }
     assert(type(author) == dictionary and "name" in author,
-      message: "authors: each author record needs a name, for example (name: [Alex]); add affiliation IDs in its affiliations field")
-    assert(is-name(author.name), message: "authors: an author's name must be text or content")
-    assert(if type(author.name) == str { author.name.trim() != "" } else { author.name != [] },
-      message: "authors: an author's name must not be empty")
+      message: "authors: each author record needs a name, for example (name: \"Alex\"); add affiliation IDs in its affiliations field")
+    assert(type(author.name) == str, message: "authors: an author's name must be a string")
+    assert(author.name.trim() != "", message: "authors: an author's name must not be empty")
     let ids = author.at("affiliations", default: ())
     ids = if type(ids) == str { (ids,) } else { ids }
     assert(type(ids) == array, message: "authors: affiliations must be an affiliation ID or an array of IDs")

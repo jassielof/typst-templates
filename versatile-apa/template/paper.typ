@@ -21,26 +21,26 @@
   // For English titles, use title case. Capitalize My Title supports APA style: https://capitalizemytitle.com/
   // title: [Another Title],
 
-  // Choose the least complex author format that fits your paper: one string/content value, an array of names, an array of author records (shown here), or a dictionary whose values are author records (professional.typ). Student.typ uses document author metadata instead.
+  // Supply one name as a string, an array of name strings, an array of author records (shown here), or a dictionary whose values are author records (professional.typ). Student.typ uses document author metadata.
   // Each record needs name; affiliations accepts one ID or an array of IDs. IDs must exist in the affiliations dictionary. An unnamed single affiliation cannot resolve explicit IDs. Errors explain missing names, invalid formats, duplicates, and unknown IDs.
   // Without explicit IDs, all authors share the supplied affiliation(s). With explicit mappings, records without IDs remain unassigned; Author Name 2 below demonstrates that case. Superscripts appear only when assignments differ, and unused affiliations are omitted.
   authors: (
     (
-      name: [Author Name],
+      name: "Author Name",
       affiliations: (
         "ID-1",
         "ID-2",
       ),
     ),
     (
-      name: [Author Name 2],
+      name: "Author Name 2",
     ),
     (
-      name: [Author Name 3],
+      name: "Author Name 3",
       affiliations: "ID-4",
     ),
     (
-      name: [Author Name 4],
+      name: "Author Name 4",
       affiliations: ("ID-1", "ID-3"),
     ),
   ),

@@ -21,7 +21,7 @@
 // Optional: adjust the space above the title. The default is 4em.
 #title-page-spacing.update(3em)
 
-// Authors and title fall back to the document metadata above, so there is no need to enter them twice. For a formatted name, pass authors: [Alex Morgan] here instead. This single affiliation is shared by every listed author; professional.typ demonstrates separate affiliations.
+// Authors and title fall back to the document metadata above. Pass authors: "Alex Morgan" to supply an explicit byline. This single affiliation is shared by every listed author; professional.typ demonstrates separate affiliations.
 #title-page(
   affiliations: [Departamento de Educación, Universidad de Ejemplo],
   course: [EDUC 201: Escritura académica],

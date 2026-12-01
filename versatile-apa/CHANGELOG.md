@@ -3,6 +3,7 @@
 ## 7.3.0
 
 ### Added
+
 - APA tables with flat or multirow header arrays, repeatable headers and footers, and automatic intermediate rules that respect row spans. The header separator can be customized or disabled.
 - Configurable title-page spacing, defaulting to 4em.
 - Word- or character-based quotation thresholds using wordometer 0.1.6.
@@ -11,6 +12,8 @@
 - Appendix labels accept literal custom names, including Annex and Addendum.
 
 ### Changed
+
+- Title page author names must be strings.
 - The README is a short orientation guide; executable examples and customization instructions live in the template files. Authorship guidance is placed beside each sample’s title-page inputs, progressing from a single student author to professional coauthor mappings.
 - Code listings use Codly in the feature gallery. The APA library no longer imposes raw-code styling.
 - Table cells and footnotes use tighter spacing. Tables align left by default, and table figures support page breaks.
@@ -20,6 +23,7 @@
 - Quotations respect explicit block mode and avoid an extra first-line indent in block quotations.
 
 ### Fixed
+
 - A single unlettered appendix still prefixes its figure and table numbers with A. The student sample demonstrates two appendices with separate A1 and B1 table counters.
 - Authorship input validation reports missing author names, invalid affiliation formats, duplicate IDs, and unknown affiliation IDs before rendering. Shared affiliations stay simple; superscripts distinguish different assignments.
 - Inline quotation marks respect smartquote settings, including Japanese marks.
@@ -31,6 +35,7 @@
 - Sample images, equations, and statistical notation have alternative descriptions for Typst’s PDF/UA-1 export checks.
 
 ### Breaking changes and migration
+
 - Requires Typst 0.15.0 or later for the bundled Codly examples.
 - Removed the running-head-limit parameter. Remove it from style calls and check APA’s 50-character limit yourself.
 - Renamed quote-word-trigger to quote-block-trigger; update imports and state updates.

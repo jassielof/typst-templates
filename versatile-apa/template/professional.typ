@@ -18,8 +18,8 @@
 // Superscripts are generated automatically from the mappings. Identical assignments need no superscripts, unused affiliations are omitted, and an author record without IDs stays unassigned when other records use IDs. Keep affiliations as they were when the work was carried out; explain relevant changes in the author note.
 #title-page(
   authors: (
-    lopez: (name: [María López], affiliations: ("educacion",)),
-    perez: (name: [Diego Pérez], affiliations: ("educacion", "psicologia")),
+    lopez: (name: "María López", affiliations: ("educacion",)),
+    perez: (name: "Diego Pérez", affiliations: ("educacion", "psicologia")),
   ),
   affiliations: (
     "educacion": [Departamento de Educación, Universidad de Ejemplo],
