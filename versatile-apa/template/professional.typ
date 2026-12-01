@@ -57,7 +57,7 @@
   "Appendix": "附錄",
   "Note": "註",
 )
-#set text(lang: "zh", region: "TW")
+#set text(lang: "zh", region: "tw")
 // The language-terms state changes labels for the following content without reapplying the document style or changing the running head.
 #language-terms.update(chinese-terms)
 #abstract-page(
